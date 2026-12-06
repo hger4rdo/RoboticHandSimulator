@@ -1,0 +1,13 @@
+# Archivos de construccion
+build/
+build-*/
+
+# Archivos generados por clangd
+.cache/
+compile_commands.json
+
+# Archivos compilados
+*.o
+*.a
+*.so
+*.exe
