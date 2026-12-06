@@ -5,7 +5,19 @@
 struct point2d{
     double x;
     double y;
+    point2d(){
+        x = 0; y = 0;
+    }
+    point2d(double x,double y): x(x), y(y) {}
+
+
 };
+//Estructura que representa las restricciones minimas y
+//maximas de cada articulacion
+struct JointLimits{
+        double min;
+        double max;
+        };
 
 // Clase generica que representa un dedo planar de n segmentos
 // rigidos conectados mediante articulaciones rotacionales.
@@ -13,6 +25,9 @@ struct point2d{
 template <int n>
 class Finger{
     private:
+        //Valida las longitudes, restricciones y angulos del dedo.
+        void ValidateParameters() const;
+
         // Validacion del numero de segmentos en tiempo de compilacion.
         static_assert(n > 0, "El dedo debe tener al menos un segmento");
         // Longitudes de los n segmentos del dedo.
@@ -27,6 +42,9 @@ class Finger{
         // Pos[n]: punta del dedo.
         std::array<point2d, n + 1> Pos;
 
+        //Restricciones Articulares
+        std::array<JointLimits, n> AllowedAngles;
+
         // Calcula y actualiza las posiciones de la cadena cinematica
         // utilizando las longitudes, los angulos relativos
         // y la posicion de la base.
@@ -38,6 +56,17 @@ class Finger{
         Finger(std::array<double, n> L,
                std::array<double, n> Angles,
                point2d Base);
+
+
+        // Constructor: recibe las longitudes de los segmentos,
+        // los angulos iniciales, la posicion de la base del dedo.
+        // restricciones angulares para ese dedo
+        Finger(std::array<double, n> L,
+               std::array<double, n> Angles,
+               std::array<JointLimits, n> restrictions,
+               point2d Base);
+        //Constructor por defecto
+        Finger();
 
         // Metodos Get
 
