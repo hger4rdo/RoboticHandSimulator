@@ -1,4 +1,5 @@
 #include <raylib.h>
+#include "geometry/Point2D.hpp"
 #include "hand/Finger.hpp"
 
 void DrawGrid2d(int w, int h, int ox, int oy, int scale){

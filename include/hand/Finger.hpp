@@ -1,17 +1,9 @@
 #pragma once
 #include <array>
-
-// Estructura que representa un punto en el plano cartesiano.
-struct point2d{
-    double x;
-    double y;
-    point2d(){
-        x = 0; y = 0;
-    }
-    point2d(double x,double y): x(x), y(y) {}
+#include "geometry/Point2D.hpp"
 
 
-};
+
 //Estructura que representa las restricciones minimas y
 //maximas de cada articulacion
 struct JointLimits{
