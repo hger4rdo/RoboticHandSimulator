@@ -34,10 +34,31 @@ FetchContent_Declare(
 FetchContent_MakeAvailable(raylib)
 
 # Crear el ejecutable
-add_executable(robotic_hand src/main.cpp)
+add_executable(robotic_hand
+    src/main.cpp
+)
 
 # Directorio de encabezados
 target_include_directories(robotic_hand PRIVATE include)
 
 # Enlazar raylib
 target_link_libraries(robotic_hand PRIVATE raylib)
+
+# =========================================================
+# UNIT TESTS
+# =========================================================
+
+enable_testing()
+
+add_executable(test_finger tests/test_finger.cpp)
+target_include_directories(test_finger PRIVATE include)
+
+add_test(NAME FingerTest COMMAND test_finger)
+
+# =========================================================
+# EXAMPLES
+# =========================================================
+
+add_executable(finger_demo examples/finger_demo.cpp)
+target_include_directories(finger_demo PRIVATE include)
+target_link_libraries(finger_demo PRIVATE raylib)
