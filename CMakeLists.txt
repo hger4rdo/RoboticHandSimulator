@@ -56,15 +56,40 @@ target_link_libraries(robotic_hand PRIVATE raylib)
 
 enable_testing()
 
+# Pruebas unitarias de FInger
+
 add_executable(test_finger tests/test_finger.cpp)
 target_include_directories(test_finger PRIVATE include)
 
 add_test(NAME FingerTest COMMAND test_finger)
 
+# Pruebas unitarias de SpatialFinger
+add_executable(test_spatial_finger
+    tests/test_spatial_finger.cpp
+)
+
+target_include_directories(test_spatial_finger PRIVATE include)
+
+add_test(
+    NAME SpatialFingerTests
+    COMMAND test_spatial_finger
+)
+
+
 # =========================================================
 # EXAMPLES
 # =========================================================
 
-add_executable(finger_demo examples/finger_demo.cpp)
+add_executable(finger_demo
+                examples/finger_demo.cpp
+)
 target_include_directories(finger_demo PRIVATE include)
 target_link_libraries(finger_demo PRIVATE raylib)
+
+add_executable(spatial_finger_demo
+    examples/spatial_finger_demo.cpp
+)
+
+target_include_directories(spatial_finger_demo PRIVATE include)
+
+target_link_libraries(spatial_finger_demo PRIVATE raylib)
