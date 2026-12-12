@@ -14,6 +14,8 @@ void HandleInput(SpatialFinger<3>& finger, int& selectedJoint);
 
 
 int main(){
+    //Hacemos un suavezizado
+    SetConfigFlags(FLAG_MSAA_4X_HINT);
 
     // Inicializamos la ventana.
     InitWindow(1600, 900, "Spatial Finger Demo");
@@ -130,6 +132,10 @@ void HandleInput(SpatialFinger<3>& finger, int& selectedJoint){
 
         selectedJoint = 0;
     }
+    //Tomamos captura de pantalla
+    if (IsKeyPressed(KEY_P)) {
+    TakeScreenshot("spatial_finger_demo.png");
+    }
 }
 
 
@@ -147,4 +153,6 @@ void DrawHUD(int selectedJoint){
     DrawText("UP/DOWN: Flexion", 10, 100, 20, DARKGRAY);
     DrawText("RIGHT/LEFT: Rotate plane", 10, 130, 20, DARKGRAY);
     DrawText("R: Reset", 10, 160, 20, DARKGRAY);
+    DrawText("P: Screenshot", 10, 190, 20, DARKGRAY);
+
 }
