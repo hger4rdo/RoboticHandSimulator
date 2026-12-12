@@ -6,7 +6,6 @@
 #include <stdexcept>
 #include "geometry/Point2D.hpp"
 
-constexpr double FINGER_PI = 3.14159265358979323846;
 
 
 //Validacion de los parametros del dedo
@@ -19,14 +18,9 @@ void Finger<n>::ValidateParameters() const{
             throw std::invalid_argument("Longitud de segmento invalida");
         }
 
-        //Validamos las restricciones articulares
-        if(AllowedAngles[i].min > AllowedAngles[i].max){
-            throw std::invalid_argument("Restricciones articulares invalidas");
-        }
-
         //Validamos los angulos iniciales
-        if(Angles[i] < AllowedAngles[i].min ||
-           Angles[i] > AllowedAngles[i].max){
+        if(Angles[i] < AllowedAngles[i].min_angle  ||
+           Angles[i] > AllowedAngles[i].max_angle ){
             throw std::invalid_argument("Angulo inicial fuera de los limites");
         }
     }
@@ -40,8 +34,8 @@ Finger<n>::Finger(std::array<double, n> L,
                 L(L), Angles(Angles){
     //Consideramos los limites permitidos angulares
     for (int i = 0; i < n; i++) {
-        AllowedAngles[i].min = 0.0;
-        AllowedAngles[i].max = FINGER_PI/2.0;
+        AllowedAngles[i].min_angle  = 0.0;
+        AllowedAngles[i].max_angle  = FINGER_PI/2.0;
     }
     //Validamos los parametros del dedo
     ValidateParameters();
@@ -50,11 +44,28 @@ Finger<n>::Finger(std::array<double, n> L,
     // Calculamos las posiciones iniciales del dedo.
     ForwardKinematics();
 }
+
+//Constructor con base por default
+template <int n>
+Finger<n>::Finger(std::array<double, n> L,
+                std::array<double, n> Angles,
+                std::array<AngularLimits, n> restrictions) :
+                L(L), Angles(Angles), AllowedAngles(restrictions){
+
+    //Validamos los parametros del dedo
+    ValidateParameters();
+                    // Establecemos el punto de origen de la cadena cinematica.
+    Pos[0].x = 0;
+    Pos[0].y = 0;
+    // Calculamos las posiciones iniciales del dedo.
+    ForwardKinematics();
+}
+
 //Constructor completamente personalizable
 template <int n>
 Finger<n>::Finger(std::array<double, n> L,
                 std::array<double, n> Angles,
-                std::array<JointLimits, n> restrictions,
+                std::array<AngularLimits, n> restrictions,
                 point2d Base) :
                 L(L), Angles(Angles), AllowedAngles(restrictions){
 
@@ -73,8 +84,8 @@ Finger<n>::Finger(){
     for (int i = 0; i < n; i++) {
         L.at(i) = i+1;
         Angles.at(i) = 0;
-        AllowedAngles[i].min = 0.0;
-        AllowedAngles[i].max = FINGER_PI/2.0;
+        AllowedAngles[i].min_angle  = 0.0;
+        AllowedAngles[i].max_angle  = FINGER_PI/2.0;
     }
     //Hacemos que la base del dedo este en el origen
     point2d Base(0,0);
@@ -125,8 +136,8 @@ void Finger<n>::SetAngle(int i, double angle){
         throw std::out_of_range("Indice de articulacion fuera de rango");
     }
     Angles[i] = std::clamp(angle,
-                      AllowedAngles[i].min,
-                      AllowedAngles[i].max);
+                      AllowedAngles[i].min_angle ,
+                      AllowedAngles[i].max_angle );
 
     ForwardKinematics();
 }

@@ -1,15 +1,11 @@
 #pragma once
 #include <array>
 #include "geometry/Point2D.hpp"
+#include "geometry/AngularLimits.hpp"
+
+constexpr double FINGER_PI = 3.14159265358979323846;
 
 
-
-//Estructura que representa las restricciones minimas y
-//maximas de cada articulacion
-struct JointLimits{
-        double min;
-        double max;
-        };
 
 // Clase generica que representa un dedo planar de n segmentos
 // rigidos conectados mediante articulaciones rotacionales.
@@ -35,7 +31,7 @@ class Finger{
         std::array<point2d, n + 1> Pos;
 
         //Restricciones Articulares
-        std::array<JointLimits, n> AllowedAngles;
+        std::array<AngularLimits, n> AllowedAngles;
 
         // Calcula y actualiza las posiciones de la cadena cinematica
         // utilizando las longitudes, los angulos relativos
@@ -55,8 +51,14 @@ class Finger{
         // restricciones angulares para ese dedo
         Finger(std::array<double, n> L,
                std::array<double, n> Angles,
-               std::array<JointLimits, n> restrictions,
+               std::array<AngularLimits, n> restrictions,
                point2d Base);
+        // Constructor: recibe las longitudes de los segmentos,
+        // los angulos iniciales Yrestricciones angulares para
+        // ese dedo, la posicion base se coloca por defecto en (0,0)
+        Finger(std::array<double, n> L,
+               std::array<double, n> Angles,
+               std::array<AngularLimits, n> restrictions);
         //Constructor por defecto
         Finger();
 
