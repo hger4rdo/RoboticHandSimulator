@@ -31,7 +31,13 @@ FetchContent_Declare(
     GIT_SHALLOW TRUE
 )
 
+# No exportar las instrucciones de dependencias externas
+set(CMAKE_EXPORT_COMPILE_COMMANDS OFF)
+
 FetchContent_MakeAvailable(raylib)
+
+# Exportar las instrucciones de nuestro proyecto
+set(CMAKE_EXPORT_COMPILE_COMMANDS ON)
 
 # Crear el ejecutable
 add_executable(robotic_hand
