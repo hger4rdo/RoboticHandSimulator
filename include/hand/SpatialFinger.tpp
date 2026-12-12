@@ -20,16 +20,17 @@ SpatialFinger<n>::SpatialFinger(
     }
 
 //Constructor con limites angulares por defecto
+// Constructor con limites angulares por defecto.
 template<int n>
 SpatialFinger<n>::SpatialFinger(
     const Finger<n>& finger,
-    const pose3d& pose):
+    const pose3d& pose
+):
     finger(finger),
-    pose(pose) {
-        orientationLimits.min_angle = -2*FINGER_PI;
-        orientationLimits.max_angle = 2*FINGER_PI;
-
-    }
+    pose(pose),
+    orientationLimits(-2 * FINGER_PI, 2 * FINGER_PI),
+    theta0(pose.theta)
+{}
 
 
 // Setters
