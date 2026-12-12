@@ -1,7 +1,7 @@
 #pragma once
 #include "Point3D.hpp"
 
-struct Pose3D {
-    point3d position;
+struct pose3d {
+    point3d base;
     double theta = 0.0;
 };

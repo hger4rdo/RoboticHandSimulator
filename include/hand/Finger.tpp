@@ -1,9 +1,10 @@
 #pragma once
-#include "Finger.hpp"
+#include "hand/Finger.hpp"
 #include <array>
 #include <cmath>
 #include <algorithm>
 #include <stdexcept>
+#include "geometry/Point2D.hpp"
 
 constexpr double FINGER_PI = 3.14159265358979323846;
 
