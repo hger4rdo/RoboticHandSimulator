@@ -203,7 +203,7 @@ void TestDefaultLimits(){
 
 // Comprueba las restricciones personalizadas de cada articulacion.
 void TestCustomLimits(){
-    std::array<JointLimits, 3> restrictions = {{
+    std::array<AngularLimits, 3> restrictions = {{
         {-PI/4, PI/4},
         {0, PI/2},
         {0, PI/3}
@@ -244,7 +244,7 @@ void TestCustomLimits(){
 
 // Comprueba el comportamiento de una articulacion fija.
 void TestFixedJoint(){
-    std::array<JointLimits, 1> restrictions = {{
+    std::array<AngularLimits, 1> restrictions = {{
         {PI/4, PI/4}
     }};
 
@@ -293,24 +293,15 @@ void TestInvalidLengths(){
 
     std::cout << "[OK] TestInvalidLengths\n";
 }
-
-// Comprueba el manejo de restricciones articulares invalidas.
+// Comprueba que no se puedan construir intervalos invalidos.
 void TestInvalidLimits(){
-    std::array<JointLimits, 3> restrictions = {{
-        {0, PI/2},
-        {PI/2, 0},
-        {0, PI/2}
-    }};
 
     bool exception = false;
 
-    // El limite inferior de la segunda articulacion
-    // es mayor que su limite superior.
     try{
-        Finger<3> finger({3,2,1}, {0,0,0},
-                         restrictions, {0,0});
+        AngularLimits limits(PI/2, 0);
     }
-    catch(const std::invalid_argument &e){
+    catch(const std::invalid_argument& e){
         exception = true;
     }
 
@@ -318,7 +309,6 @@ void TestInvalidLimits(){
 
     std::cout << "[OK] TestInvalidLimits\n";
 }
-
 // Comprueba el manejo de angulos iniciales invalidos.
 void TestInvalidInitialAngles(){
     bool exception = false;
@@ -348,7 +338,7 @@ void TestInvalidInitialAngles(){
     exception = false;
 
     // Comprobamos tambien las restricciones personalizadas.
-    std::array<JointLimits, 3> restrictions = {{
+    std::array<AngularLimits, 3> restrictions = {{
         {0, PI/4},
         {0, PI/2},
         {0, PI/3}
