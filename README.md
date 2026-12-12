@@ -29,12 +29,12 @@ El objetivo final es integrar cinco dedos en una mano y generar movimientos coor
 ## Demostraciones
 
 <div align="center">
-  <img src="assets/images/spatial_finger_demo.webp" width="700" alt="Simulación tridimensional de un dedo articulado con cuadrícula XY, ejes coordenados y controles de teclado">
+  <img src="assets/images/spatial_finger_demo.png" width="700" alt="Simulación tridimensional de un dedo articulado con cuadrícula XY, ejes coordenados y controles de teclado">
   <p><em>Demo 3D — Flexión articular y orientación lateral del dedo en el espacio.</em></p>
 </div>
 
 <div align="center">
-  <img src="assets/images/finger_demo.webp" width="850" alt="Simulación bidimensional de un dedo de tres falanges con cuadrícula y ángulos articulares">
+  <img src="assets/images/finger_demo.png" width="850" alt="Simulación bidimensional de un dedo de tres falanges con cuadrícula y ángulos articulares">
   <p><em>Demo 2D — Cinemática directa planar y visualización de los ángulos articulares.</em></p>
 </div>
 
@@ -386,8 +386,8 @@ Las comprobaciones de `SpatialFinger` utilizan una tolerancia numérica y lanzan
 
 ## Autor
 
-**Gerardo Martínez Fuentes**  
-Centro de Investigación en Matemáticas (CIMAT)  
+**Gerardo Martínez Fuentes**
+Centro de Investigación en Matemáticas (CIMAT)
 Proyecto final de Programación
 
 ---
