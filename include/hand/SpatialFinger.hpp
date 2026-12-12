@@ -21,13 +21,19 @@ class SpatialFinger {
 private:
     Finger<n> finger;  // Modelo cinemático bidimensional.
     pose3d pose;       // Posición de anclaje y orientación espacial.
-
+    double theta0; //Orientacion Inicial del modelo
+    AngularLimits orientationLimits; //Limites de rotacion
 public:
 
     // Constructor
 
     // Construye un dedo espacial a partir de un modelo planar
     // y una pose inicial, almacenando una copia de ambos.
+    SpatialFinger(const Finger<n>& finger,
+                  const pose3d& pose,
+                  const AngularLimits &orientationLimits);
+
+     // Constructor con limites por defecto
     SpatialFinger(const Finger<n>& finger,
                   const pose3d& pose);
 
@@ -62,6 +68,13 @@ public:
     // Retorna las n+1 posiciones del modelo cinemático planar,
     // sin aplicar ninguna transformación espacial.
     std::array<point2d, n + 1> GetPositions2D() const;
+
+    // Retorna los n angulos del modelo cinemático planar,
+    std::array<double, n> GetAngles() const;
+
+    //Retorna el angulo incial de la posicion
+    double GetInitAngle() const;
+
 };
 
 // Implementación de los métodos de la clase plantilla.

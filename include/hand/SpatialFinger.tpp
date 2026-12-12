@@ -2,6 +2,7 @@
 
 #include "SpatialFinger.hpp"
 #include "geometry/Point3D.hpp"
+#include "hand/Finger.hpp"
 #include <array>
 #include <cmath>
 
@@ -9,9 +10,27 @@
 template<int n>
 SpatialFinger<n>::SpatialFinger(
     const Finger<n>& finger,
+    const pose3d& pose,
+    const AngularLimits &orientationLimits):
+    finger(finger),
+    pose(pose),
+    orientationLimits(orientationLimits) {
+        //Angulo inicial con el que comienza el dedo
+        theta0 = pose.theta;
+    }
+
+//Constructor con limites angulares por defecto
+template<int n>
+SpatialFinger<n>::SpatialFinger(
+    const Finger<n>& finger,
     const pose3d& pose):
     finger(finger),
-    pose(pose) {}
+    pose(pose) {
+        orientationLimits.min_angle = -2*FINGER_PI;
+        orientationLimits.max_angle = 2*FINGER_PI;
+
+    }
+
 
 // Setters
 template<int n>
@@ -21,7 +40,12 @@ void SpatialFinger<n>::SetAngle(int i, double angle){
 
 template<int n>
 void SpatialFinger<n>::SetOrientation(double theta){
-    pose.theta  = theta;
+
+    pose.theta = std::clamp(
+        theta,
+        theta0 + orientationLimits.min_angle ,
+        theta0 + orientationLimits.max_angle
+    );
 }
 
 template<int n>
@@ -31,7 +55,9 @@ void SpatialFinger<n>::SetOrigin(point3d position){
 
 template<int n>
 void SpatialFinger<n>::SetPose(const pose3d& pose){
-    this->pose = pose;
+
+    SetOrigin(pose.base);
+    SetOrientation(pose.theta);
 }
 
 // Getters
@@ -68,11 +94,18 @@ std::array<point3d, n + 1> SpatialFinger<n>::GetPositions3D() const {
     return positions;
 }
 
-
-
 template<int n>
 std::array<point2d, n + 1> SpatialFinger<n>::GetPositions2D() const {
     return finger.GetPos();
+}
+
+template<int n>
+std::array<double, n> SpatialFinger<n>::GetAngles() const {
+    return finger.GetAngles();
+}
+template<int n>
+double SpatialFinger<n>::GetInitAngle() const{
+    return theta0;
 }
 
 
