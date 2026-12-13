@@ -75,33 +75,80 @@ inline void DrawHandHUD(
     // PANEL DE CONTROLES
 
     const int x = GetScreenWidth() - 350;
+    const int panelHeight = 560;
 
-    DrawRectangle(x, 20, 330, 335, Fade(WHITE, 0.95f));
-    DrawRectangleLines(x, 20, 330, 335, LIGHTGRAY);
+    DrawRectangle(
+        x, 20, 330, panelHeight,
+        Fade(WHITE, 0.95f)
+    );
 
-    DrawText("CONTROLS", x + 15, 35, 22, DARKGRAY);
+    DrawRectangleLines(
+        x, 20, 330, panelHeight,
+        LIGHTGRAY
+    );
+
+    DrawText("MANUAL CONTROLS",
+            x + 15, 35, 22, DARKGRAY);
 
     DrawLine(x + 15, 65, x + 315, 65, LIGHTGRAY);
 
     DrawText("1-5 : Select finger",
-             x + 15, 80, 20, DARKGRAY);
+            x + 15, 80, 20, DARKGRAY);
 
     DrawText("Q / A : Joint 1 (+/-)",
-             x + 15, 115, 20, DARKGRAY);
+            x + 15, 115, 20, DARKGRAY);
 
     DrawText("W / S : Joint 2 (+/-)",
-             x + 15, 150, 20, DARKGRAY);
+            x + 15, 150, 20, DARKGRAY);
 
     DrawText("E / D : Joint 3 (+/-)",
-             x + 15, 185, 20,
-             numJoints == 2 ? LIGHTGRAY : DARKGRAY);
+            x + 15, 185, 20,
+            numJoints == 2 ? LIGHTGRAY : DARKGRAY);
 
     DrawText("LEFT / RIGHT : Orientation",
-             x + 15, 220, 20, DARKGRAY);
+            x + 15, 220, 20, DARKGRAY);
 
     DrawText("R : Reset hand",
-             x + 15, 255, 20, DARKGRAY);
+            x + 15, 255, 20, DARKGRAY);
+
+
+    // ANIMACIONES
+
+    DrawLine(x + 15, 290, x + 315, 290, LIGHTGRAY);
+
+    DrawText("ANIMATIONS",
+            x + 15, 305, 22, DARKGRAY);
+
+    DrawText("F1 : Open hand",
+            x + 15, 345, 20, DARKGRAY);
+
+    DrawText("F2 : Flex index finger",
+            x + 15, 380, 20, DARKGRAY);
+
+    DrawText("F3 : Palmar grasp",
+            x + 15, 415, 20, DARKGRAY);
+
+    DrawText("F4 : Pinch",
+            x + 15, 450, 20, DARKGRAY);
+
+    DrawText("Manual input pauses during animation",
+            x + 15, 485, 16, GRAY);
+
+    DrawLine(x + 15, 515, x + 315, 515, LIGHTGRAY);
 
     DrawText("ESC : Exit",
-             x + 15, 290, 20, DARKGRAY);
+            x + 15, 535, 20, DARKGRAY);
+
+
+            // Instrucciones de grabacion
+    DrawCircle(35, GetScreenHeight() - 40, 6, RED);
+
+    DrawText(
+        "CTRL + F12 : Start / Stop GIF recording",
+        50,
+        GetScreenHeight() - 50,
+        18,
+        DARKGRAY
+    );
+
 }

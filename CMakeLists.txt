@@ -48,8 +48,15 @@ add_library(hand STATIC
     src/HandFactory.cpp
 )
 
-# Directorio de encabezados de la biblioteca
 target_include_directories(hand PUBLIC include)
+
+# Biblioteca de interpolación
+add_library(interpolation STATIC
+    src/interpolation/CubicSpline.cpp
+)
+
+target_include_directories(interpolation PUBLIC include)
+
 
 # Ejecutable Principal
 add_executable(robotic_hand
@@ -57,7 +64,8 @@ add_executable(robotic_hand
 )
 
 # Enlazar raylib
-target_link_libraries(robotic_hand PRIVATE raylib hand)
+target_link_libraries(robotic_hand PRIVATE raylib hand
+                interpolation)
 
 # =========================================================
 # UNIT TESTS
@@ -93,6 +101,18 @@ target_link_libraries(test_hand PRIVATE hand)
 
 add_test(NAME HandTest COMMAND test_hand)
 
+
+# Pruebas unitarias de interpolación
+add_executable(test_cubic_spline
+    tests/test_cubic_spline.cpp
+)
+
+target_link_libraries(test_cubic_spline PRIVATE interpolation)
+
+add_test(
+    NAME CubicSplineTest
+    COMMAND test_cubic_spline
+)
 
 # =========================================================
 # EXAMPLES

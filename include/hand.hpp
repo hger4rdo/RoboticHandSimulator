@@ -15,3 +15,7 @@
 //Configuraciones por default de la mano
 
 #include "hand/HandFactory.hpp"
+
+//Controladores
+#include "controllers/HandAnimationController.hpp"
+#include "controllers/HandMotionPresets.hpp"

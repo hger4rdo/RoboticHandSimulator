@@ -19,7 +19,6 @@ SpatialFinger<n>::SpatialFinger(
         theta0 = pose.theta;
     }
 
-//Constructor con limites angulares por defecto
 // Constructor con limites angulares por defecto.
 template<int n>
 SpatialFinger<n>::SpatialFinger(

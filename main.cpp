@@ -13,15 +13,18 @@ int main(){
 
     // Inicializamos la ventana
     InitWindow(1600, 900, "Robotic Hand Simulator");
-    SetTargetFPS(60);
+    SetTargetFPS(90);
 
 
 
     // Configuracion visual
     FingerStyle style{};
 
+    //Creamos un controlador de la animacion
+    HandAnimationController animation;
+
     // Ejecutamos el simulador
-    HandView(hand, style);
+    HandView(hand, style, animation);
 
     // Cerramos la aplicacion
     CloseWindow();

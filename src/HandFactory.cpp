@@ -1,4 +1,5 @@
 #include "hand/HandFactory.hpp"
+#include "geometry/AngularLimits.hpp"
 
 // Declaramos una forma default para construir la mano
 Hand CreateDefaultHand(){
@@ -12,11 +13,17 @@ Hand CreateDefaultHand(){
         {0, 0}
     );
 
+    //Restricciones angulaes
+    AngularLimits thumb_z_orientation;
+    thumb_z_orientation.min_angle = -(5*PI)/9;
+    thumb_z_orientation.max_angle = PI/6;
+
     SpatialFinger<2> thumb(
         thumb2d,
         pose3d{{1.5, -1.8, 0},
-            -PI/3
-            }
+            -PI/3,
+            },
+            thumb_z_orientation
 
     );
 
