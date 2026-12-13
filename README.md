@@ -8,12 +8,17 @@
 ![raylib](https://img.shields.io/badge/Graphics-raylib%205.5-black?logo=raylib)
 ![CMake](https://img.shields.io/badge/Build-CMake-064F8C?logo=cmake)
 ![Linux](https://img.shields.io/badge/Platform-Linux-FCC624?logo=linux&logoColor=black)
-![Version](https://img.shields.io/badge/Version-0.1.0-blue)
-![Status](https://img.shields.io/badge/Status-En%20desarrollo-orange)
+![Windows](https://img.shields.io/badge/Platform-Windows-0078D4?logo=windows&logoColor=white)
+[![Release](https://img.shields.io/github/v/release/hger4rdo/RoboticHandSimulator?label=Release)](https://github.com/hger4rdo/RoboticHandSimulator/releases/latest)
 
 Proyecto final de Programación · CIMAT
 
-[Descripción](#descripción) · [Demostraciones](#demostraciones) · [Fundamentos matemáticos](#fundamentos-matemáticos) · [Arquitectura](#arquitectura) · [Instalación](#instalación-y-ejecución) · [Controles](#controles) · [Pruebas](#pruebas-unitarias)
+[![Descargar para Linux](https://img.shields.io/badge/Descargar-Linux%20x86__64-FCC624?style=for-the-badge&logo=linux&logoColor=black)](https://github.com/hger4rdo/RoboticHandSimulator/releases/download/v1.0.0/RoboticHandSimulator-v1.0.0-linux-x86_64.tar.gz)
+[![Descargar para Windows](https://img.shields.io/badge/Descargar-Windows%20x86__64-0078D4?style=for-the-badge&logo=windows&logoColor=white)](https://github.com/hger4rdo/RoboticHandSimulator/releases/download/v1.0.0/RoboticHandSimulator-v1.0.0-windows-x86_64.zip)
+
+**Ejecutables precompilados · No es necesario compilar el proyecto.**
+
+[Descripción](#descripción) · [Descargas](#descargas) · [Demostraciones](#demostraciones) · [Fundamentos matemáticos](#fundamentos-matemáticos) · [Arquitectura](#arquitectura) · [Instalación](#instalación-y-ejecución) · [Controles](#controles) · [Pruebas](#pruebas-unitarias)
 
 </div>
 
@@ -26,6 +31,50 @@ Proyecto final de Programación · CIMAT
 La aplicación principal permite manipular las articulaciones y orientaciones de los dedos, cambiar la perspectiva de la cámara y reproducir movimientos coordinados. La biblioteca `CubicSpline`, implementada en C++, genera transiciones articulares a partir de la configuración actual y una pose objetivo, con velocidades inicial y final prescritas.
 
 El proyecto también conserva las demostraciones individuales en 2D y 3D, y separa las bibliotecas de cinemática e interpolación de la visualización con raylib.
+
+## Descargas
+
+La primera versión estable, **v1.0.0**, está disponible en [GitHub Releases](https://github.com/hger4rdo/RoboticHandSimulator/releases/tag/v1.0.0). Se distribuyen ejecutables de 64 bits para Linux y Windows, generados a partir de la misma base de código C++.
+
+| Plataforma | Paquete | Tamaño aproximado |
+|:--|:--|--:|
+| Linux x86-64 | [Descargar `.tar.gz`](https://github.com/hger4rdo/RoboticHandSimulator/releases/download/v1.0.0/RoboticHandSimulator-v1.0.0-linux-x86_64.tar.gz) | 699 KB |
+| Windows x86-64 | [Descargar `.zip`](https://github.com/hger4rdo/RoboticHandSimulator/releases/download/v1.0.0/RoboticHandSimulator-v1.0.0-windows-x86_64.zip) | 750 KB |
+
+### Linux
+
+Descarga el paquete y, desde el directorio donde se guardó, ejecuta:
+
+```bash
+tar -xzf RoboticHandSimulator-v1.0.0-linux-x86_64.tar.gz
+cd RoboticHandSimulator-v1.0.0-linux-x86_64
+./robotic_hand
+```
+
+Si el archivo perdió el permiso de ejecución, utiliza `chmod +x robotic_hand` antes de iniciarlo.
+
+**Requisitos del binario v1.0.0:** Linux x86-64 con glibc 2.38 o superior, una biblioteca libstdc++ que proporcione `GLIBCXX_3.4.29` y `CXXABI_1.3.9`, y un entorno gráfico compatible con X11 (o XWayland) y OpenGL 3.3. Ubuntu 24.04 LTS es un ejemplo de distribución con una versión de glibc suficiente; Ubuntu 22.04 LTS y Debian 12 no satisfacen este requisito del binario actual. La compatibilidad gráfica depende del sistema y sus controladores.
+
+Para consultar la versión de glibc instalada:
+
+```bash
+getconf GNU_LIBC_VERSION
+```
+
+### Windows
+
+1. Descarga el archivo `.zip` y extrae su contenido.
+2. Abre la carpeta `RoboticHandSimulator-v1.0.0-windows-x86_64`.
+3. Ejecuta `robotic_hand.exe` con doble clic.
+
+Se requiere Windows de 64 bits (x86-64) y un controlador gráfico compatible con OpenGL 3.3. El ejecutable se generó mediante compilación cruzada con MinGW-w64 desde Linux y se comprobó su funcionamiento en una computadora con Windows. Puede aparecer una consola adicional junto a la ventana gráfica, ya que el binario utiliza el subsistema de consola.
+
+### Notas de distribución
+
+- raylib y las bibliotecas propias de cinemática e interpolación están enlazadas estáticamente; no es necesario instalar raylib, CMake ni un compilador para utilizar los paquetes precompilados.
+- En Linux permanecen dependencias dinámicas del sistema. En Windows, las importaciones directas de DLL corresponden a bibliotecas del sistema operativo; no se requieren DLL adicionales de MinGW ni de raylib.
+- Si tu distribución Linux no cumple los requisitos del binario, puedes [compilar desde el código fuente](#instalación-y-ejecución).
+- Los paquetes incluyen la aplicación principal; las demostraciones independientes se pueden generar compilando el repositorio.
 
 ## Demostraciones
 
@@ -77,6 +126,7 @@ Los GIF se obtienen de la visualización del simulador y muestran ejemplos de tr
 - Visualización de la palma y los dedos, cámaras frontal y lateral, cuadrícula XY, ejes y paneles de información.
 - Grabación GIF mediante el atajo indicado en el HUD; demos independientes con capturas PNG.
 - Bibliotecas estáticas de cinemática e interpolación, con cuatro baterías de pruebas registradas en CTest.
+- Distribución de ejecutables precompilados para Linux y Windows x86-64 mediante GitHub Releases.
 
 ## Fundamentos matemáticos
 
@@ -389,14 +439,18 @@ Este ejemplo utiliza las bibliotecas `hand` e `interpolation`, sin enlazar rayli
 
 ## Instalación y ejecución
 
-### Requisitos
+Esta sección está destinada a quienes desean compilar el código fuente, modificar el simulador o ejecutar las pruebas. Para utilizar la aplicación sin compilar, consulta [Descargas](#descargas).
+
+### Requisitos de compilación
 
 - Compilador compatible con C++17 y compilador C para las dependencias.
 - CMake 3.20 o posterior y Git.
 - Conexión a Internet durante la primera configuración para obtener raylib 5.5 mediante `FetchContent`.
 - Dependencias de desarrollo gráficas y de audio de raylib. En Linux, la configuración utiliza X11 (Wayland se desactiva en la compilación de GLFW).
 
-El entorno de desarrollo del proyecto es Linux (Pop!_OS). Para otras distribuciones o sistemas, consultar las [instrucciones de compilación de raylib](https://github.com/raysan5/raylib/wiki).
+El entorno de desarrollo del proyecto es Linux (Pop!_OS). La aplicación también se ha compilado para Windows mediante MinGW-w64. Para otras distribuciones o sistemas, consultar las [instrucciones de compilación de raylib](https://github.com/raysan5/raylib/wiki).
+
+### Compilación para Linux
 
 ```bash
 git clone https://github.com/hger4rdo/RoboticHandSimulator.git
@@ -503,6 +557,10 @@ Las pruebas numéricas de `CubicSpline` utilizan tolerancia absoluta de $10^{-9}
 - [x] Animación mediante trayectorias articulares sincronizadas y poses predefinidas.
 - [x] Pruebas de `Finger`, `SpatialFinger`, `Hand` y `CubicSpline`.
 - [x] Demostraciones animadas en GIF.
+- [x] Versionado y publicación de la primera Release estable (`v1.0.0`).
+- [x] Generación y distribución de ejecutables Linux y Windows x86-64.
+- [x] Comprobación del ejecutable en una computadora con Windows.
+- [ ] Integración continua y automatización de paquetes multiplataforma.
 - [ ] Pruebas específicas del controlador de animación.
 - [ ] Trayectorias con poses intermedias y continuidad de velocidad al interrumpir movimientos.
 - [ ] Incorporación de modelos CAD de piezas articuladas (extensión propuesta).
@@ -516,7 +574,8 @@ Las pruebas numéricas de `CubicSpline` utilizan tolerancia absoluta de $10^{-9}
 | STL | Arreglos, vectores, diccionarios, algoritmos y `std::optional`. |
 | raylib 5.5 | Visualización 2D/3D y entrada interactiva. |
 | CMake / CTest | Dependencias, bibliotecas estáticas, ejecutables y pruebas. |
-| Git / GitHub | Control de versiones y distribución del código. |
+| GCC / MinGW-w64 | Compilación nativa para Linux y compilación cruzada para Windows. |
+| Git / GitHub Releases | Control de versiones y distribución de código y ejecutables. |
 
 ## Autor
 
