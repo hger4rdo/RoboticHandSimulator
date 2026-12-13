@@ -39,16 +39,25 @@ FetchContent_MakeAvailable(raylib)
 # Exportar las instrucciones de nuestro proyecto
 set(CMAKE_EXPORT_COMPILE_COMMANDS ON)
 
-# Crear el ejecutable
-add_executable(robotic_hand
-    src/main.cpp
+
+# BIBLIOTECA DE CINEMATICA
+
+# Crear la biblioteca estatica
+add_library(hand STATIC
+    src/Hand.cpp
+    src/HandFactory.cpp
 )
 
-# Directorio de encabezados
-target_include_directories(robotic_hand PRIVATE include)
+# Directorio de encabezados de la biblioteca
+target_include_directories(hand PUBLIC include)
+
+# Ejecutable Principal
+add_executable(robotic_hand
+    main.cpp
+)
 
 # Enlazar raylib
-target_link_libraries(robotic_hand PRIVATE raylib)
+target_link_libraries(robotic_hand PRIVATE raylib hand)
 
 # =========================================================
 # UNIT TESTS
@@ -74,6 +83,15 @@ add_test(
     NAME SpatialFingerTests
     COMMAND test_spatial_finger
 )
+
+# Pruebas unitarias de Hand
+add_executable(test_hand
+    tests/test_hand.cpp
+)
+
+target_link_libraries(test_hand PRIVATE hand)
+
+add_test(NAME HandTest COMMAND test_hand)
 
 
 # =========================================================

@@ -28,7 +28,7 @@ SpatialFinger<n>::SpatialFinger(
 ):
     finger(finger),
     pose(pose),
-    orientationLimits(-2 * FINGER_PI, 2 * FINGER_PI),
+    orientationLimits(-FINGER_PI/10,  FINGER_PI/8),
     theta0(pose.theta)
 {}
 

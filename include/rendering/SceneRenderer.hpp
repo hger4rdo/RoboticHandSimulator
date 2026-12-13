@@ -3,21 +3,23 @@
 #include <raylib.h>
 
 
-// Configura una cámara utilizando Z como eje vertical.
-inline Camera3D CreateCamera(){
+// Configura una camara utilizando Z como eje vertical
+inline Camera3D CreateCamera(
+    Vector3 position = {8.0f, -12.0f, 9.0f},
+    Vector3 target = {2.0f, 0.0f, 1.0f},
+    float fovy = 45.0f
+){
+    Camera3D camera{};
 
-    Camera3D camera = {};
-
-    camera.position = {8.0f, -12.0f, 9.0f};
-    camera.target = {2.0f, 0.0f, 1.0f};
+    camera.position = position;
+    camera.target = target;
     camera.up = {0.0f, 0.0f, 1.0f};
 
-    camera.fovy = 45.0f;
+    camera.fovy = fovy;
     camera.projection = CAMERA_PERSPECTIVE;
 
     return camera;
 }
-
 
 // Dibuja los tres ejes del sistema de coordenadas.
 inline void DrawAxes(float length = 10.0f){
